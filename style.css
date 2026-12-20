@@ -19,6 +19,10 @@ body {
     overflow: hidden;
 }
 
+.list {
+    font-size: smaller;
+}
+
 .desk {
     overflow: hidden;
     position: relative;
@@ -52,7 +56,7 @@ body {
 }
 
 .drawer img {
-    max-width: 100%;
+    max-width: 85%;
 }
 
 .drawer iframe {
