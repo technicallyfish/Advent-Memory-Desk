@@ -94,3 +94,104 @@ body {
     top: 280px;
     left: 560px;
 }
+
+.object {
+    /* ...everything you already have... */
+    transition: background-size 0.3s;
+}
+
+.object.big {
+    background-size: 80px;
+}
+
+/* website drawer */
+#website-drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-website {
+    transform: translateY(100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* song drawer */
+#song-drawer {
+    bottom: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-song {
+    transform: translateY(-100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-song #song-drawer {
+    transform: translateY(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* drawing drawer */
+#drawing-drawer {
+    top: 50%;
+    left: 8px;
+    width: 320px;
+    height: 300px;
+    margin-top: -150px;
+}
+
+.stage.open-drawing {
+    transform: translateX(150px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-drawing #drawing-drawer {
+    transform: translateX(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* list drawer */
+#list-drawer {
+    top: 50%;
+    right: 8px;
+    width: 320px;
+    height: 300px;
+    margin-top: -150px;
+}
+
+.stage.open-list {
+    transform: translateX(-150px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-list #list-drawer {
+    transform: translateX(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* map drawer */
+#map-drawer {
+    top: 50%;
+    left: 50%;
+    width: 420px;
+    height: 300px;
+    margin: -150px 0 0 -210px;
+    transform: scale(0);
+}
+
+.stage.open-map #map-drawer {
+    transform: scale(1);
+    transition: transform 0.6s 0.4s;
+    z-index: 2;
+}
