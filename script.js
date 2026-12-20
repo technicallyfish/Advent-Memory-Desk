@@ -19,10 +19,10 @@ document.onkeydown = function (event) {
     if (event.key === "ArrowRight") x += 10;
 
     // c. limit: don't let them leave the desk
-    if (x < 0) x = 0;
-    if (x > 600) x = 600;
-    if (y < 0) y = 0;
-    if (y > 300) y = 300;
+    if (x < 10) x = 10;
+    if (x > 610) x = 610;
+    if (y < 10) y = 10;
+    if (y > 310) y = 310;
 
     // d. move: put the glass at the new position
     glass.style.left = x - 10 + "px";
