@@ -1,18 +1,30 @@
+@keyframes snow {
+    to {
+        background-position: 0 90px, 25px 85px;
+    }
+}
+
 body {
     margin: 0;
     display: flex;
     justify-content: center;
     min-height: 100vh;
     align-items: center;
-    background: #8cc9f5;
+    background-color: #134885;
+    background-image: radial-gradient(circle, white 2px, transparent 3px), radial-gradient(circle, white 1px, transparent 2px);
+    background-size: 90px 90px, 50px 50px;
+    animation: snow 12s linear infinite;
     overflow: hidden;
 }
 
 .desk {
+    overflow: hidden;
     position: relative;
     width: 700px;
     height: 400px;
-    border: 4px solid black;
+    border: 4px solid;
+    border-radius: 8px;
+    border-image: repeating-linear-gradient(45deg, #c0392b 0 8px, #ffffff 8px 16px) 4;
     background: #eeeeee;
     z-index: 1;
 }
@@ -28,9 +40,20 @@ body {
     box-sizing: border-box;
     width: 300px;
     height: 150px;
-    border: 3px solid green;
-    background: #cccccc;
+    background: #c9a36b;;
+    border: 6px solid #6b4423;
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+    padding: 12px;
     z-index: 0;
+}
+
+.drawer img {
+    max-width: 100%;
+}
+
+.drawer iframe {
+    border: 0;
 }
 
 .magnifying-glass {
@@ -43,8 +66,13 @@ body {
     border: 10px solid rgb(92, 82, 82);
     border-radius: 50%;
     background-color: rgba(173, 216, 230, 0.35);
-    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
+    transition: box-shadow 0.4s;
     z-index: 10;
+}
+
+.stage[class*="open-"] .magnifying-glass {
+    box-shadow: none;
 }
 
 .magnifying-glass::after {
@@ -194,4 +222,120 @@ body {
     transform: scale(1);
     transition: transform 0.6s 0.4s;
     z-index: 2;
+}
+
+.pull {
+    position: absolute;
+    border-radius: 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.pull::before,
+.pull::after {
+    content: "";
+    position: absolute;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+/* pull top */
+#pull-top {
+    top: -30px;
+    left: 50%;
+    width: 70px;
+    height: 12px;
+    margin-left: -35px;
+    background: linear-gradient(#f6e3a1, #c9a13b 55%, #8a6a1c);
+}
+
+#pull-top::before,
+#pull-top::after {
+    top: 100%;
+    width: 5px;
+    height: 16px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-top::before {
+    left: 10px;
+}
+
+#pull-top::after {
+    right: 10px;
+}
+
+/* pull left */
+#pull-left {
+    top: 50%;
+    left: -30px;
+    width: 12px;
+    height: 70px;
+    margin-top: -35px;
+    background: linear-gradient(90deg, #f6e3a1, #c9a13b 55%, #8a6a1c);
+}
+
+#pull-left::before,
+#pull-left::after {
+    left: 100%;
+    width: 16px;
+    height: 5px;
+    background: linear-gradient(#8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-left::before {
+    top: 10px;
+}
+
+#pull-left::after {
+    bottom: 10px;
+}
+
+/* pull right */
+#pull-right {
+    top: 50%;
+    right: -30px;
+    width: 12px;
+    height: 70px;
+    margin-top: -35px;
+    background: linear-gradient(270deg, #f6e3a1, #c9a13b 55%, #8a6a1c);
+}
+
+#pull-right::before,
+#pull-right::after {
+    right: 100%;
+    width: 16px;
+    height: 5px;
+    background: linear-gradient(#8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-right::before {
+    top: 10px;
+}
+
+#pull-right::after {
+    bottom: 10px;
+}
+
+/* pull bottom */
+#pull-bottom {
+    bottom: -30px;
+    left: 50%;
+    width: 70px;
+    height: 12px;
+    margin-left: -35px;
+    background: linear-gradient(#f6e3a1, #c9a13b 55%, #8a6a1c);
+}
+
+#pull-bottom::before,
+#pull-bottom::after {
+    bottom: 100%;
+    width: 5px;
+    height: 16px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-bottom::before {
+    left: 10px;
+}
+
+#pull-bottom::after {
+    right: 10px;
 }
